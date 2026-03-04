@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="interviewapp.client/interviewapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="InterviewApp.Server/InterviewApp.Server.csproj" />
+</Solution>

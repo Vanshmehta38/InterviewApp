@@ -1,0 +1,48 @@
+<div class="weather-wrapper">
+
+  <!-- Header Section -->
+  <div class="header-card">
+    <h1>🌤 Weather Forecast Dashboard</h1>
+    <p>Live data powered by ASP.NET Core API</p>
+  </div>
+
+  <!-- Loader -->
+  <div *ngIf="!forecasts" class="loader-container">
+    <div class="custom-loader"></div>
+    <p>Fetching weather updates...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="forecasts && forecasts.length === 0" class="empty-state">
+    No weather records available.
+  </div>
+
+  <!-- Weather Table -->
+  <div *ngIf="forecasts && forecasts.length > 0" class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date & Time</th>
+          <th>Temp °C</th>
+          <th>Temp °F</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let forecast of forecasts; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ forecast.date | date:'dd MMM yyyy, hh:mm:ss a' }}</td>
+          <td>{{ forecast.temperatureC }}</td>
+          <td>{{ forecast.temperatureF }}</td>
+          <td>
+            <span class="summary-badge">
+              {{ forecast.summary }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

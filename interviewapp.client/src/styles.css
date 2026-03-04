@@ -1,0 +1,215 @@
+/* ================= GLOBAL ================= */
+
+html, body {
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+app-root {
+  padding: 0.5rem !important;
+}
+
+/* Gradient Background */
+body {
+  background: linear-gradient(135deg, #667eea);
+}
+
+/* ================= MAIN WRAPPER ================= */
+
+.weather-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+
+.header-card {
+  flex: 0 0 auto;
+  text-align: center;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+}
+
+.header-card h1 {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ================= LOADER / EMPTY ================= */
+
+.loader-container,
+.empty-state {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.loader-container {
+  color: white;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #764ba2;
+}
+
+/* ================= TABLE CARD ================= */
+
+.table-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* ================= TABLE ================= */
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Header */
+thead {
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, #ff9966, #ff5e62);
+  color: white;
+}
+
+thead tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Scrollable Body */
+tbody {
+  flex: 1;
+  overflow-y: auto;
+  display: block;
+
+  /* Hide Scrollbar */
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE */
+}
+
+tbody::-webkit-scrollbar {
+  display: none;                /* Chrome, Edge, Safari */
+}
+
+tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  transition: all 0.3s ease;
+}
+
+/* Row Effects */
+tbody tr:nth-child(even) {
+  background: #f8f9ff;
+}
+
+tbody tr:hover {
+  background: linear-gradient(90deg, #e0c3fc, #8ec5fc);
+  transform: scale(1.01);
+}
+
+
+/* ================= TABLE CELLS ================= */
+
+th, td {
+  padding: 14px 18px;
+  text-align: center;
+}
+
+/* Temperature Colors */
+td:nth-child(3) {
+  color: #ff5e62;
+  font-weight: bold;
+}
+
+td:nth-child(4) {
+  color: #667eea;
+  font-weight: bold;
+}
+
+
+/* ================= SUMMARY BADGE ================= */
+
+.summary-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #36d1dc, #5b86e5);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* ================= LOADER ================= */
+
+.custom-loader {
+  width: 50px;
+  height: 50px;
+  border: 6px solid rgba(255,255,255,0.3);
+  border-top: 6px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .weather-wrapper {
+    padding: 10px;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+
+/* ================= CUSTOM SCROLLBAR ================= */
+/* Works in Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff9966, #ff5e62);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
